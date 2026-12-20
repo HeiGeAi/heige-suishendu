@@ -6,7 +6,7 @@
 
 ![随身读的三个页面：目录、一条建议、夜间模式](docs/screenshot.jpg)
 
-这是黑哥想做的系列网站里的一个，代码完全开源。这一个是液态玻璃风格：内容都装在厚玻璃里，彩光从底边透出来，颜色跟着每条建议换回的东西走。
+这是黑哥想做的系列网站里的一个，源码公开。这一个是液态玻璃风格：内容都装在厚玻璃里，彩光从底边透出来，颜色跟着每条建议换回的东西走。
 
 原生 HTML、CSS、JS，不依赖任何 npm 包，构建出来全是静态文件。
 
@@ -93,6 +93,6 @@ scripts/deploy.sh                    # 上传到服务器，再从公网核对�
 
 ## 内容来源和许可
 
-- 代码用 MIT，见 [LICENSE](LICENSE)。`scripts/build.mjs` 里拆长段落和来源的两个函数（`splitGain`、`splitSrc`）移植自原仓库 `tools/lib/split-items.mjs`，原代码也是 MIT，版权行留在 LICENSE 里。性价比三档的算法与原仓库一致。
+- HeiGeAi 原创程序采用 [MIT + NO CLAUDE (MITNC-1.0)](LICENSE)，第 2 条排除 Anthropic 等主体。此前的 MIT 版本保留原许可。`scripts/build.mjs` 里拆长段落和来源的两个函数（`splitGain`、`splitSrc`）移植自原仓库 `tools/lib/split-items.mjs`，这两个函数保留[原 MIT 许可与版权声明](NOTICE.md)。性价比三档的算法与原仓库一致。
 - 书的正文不在这个仓库里，构建时才从 [eternity4719/HowToLiveBetter](https://github.com/eternity4719/HowToLiveBetter) 拉取，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 使用。`src/content.json` 里的摘句、急救摘要和按压步骤出自原书，同样按 CC BY 4.0。页面「我的」底部写明了出处、许可、同步的版本，以及这是非官方页面。条目正文没有改动，排版、分组和急救页的摘要由本站整理。
 - 阅读进度、收藏、设置只存在用户自己设备的浏览器里，不上传、不需要登录。
