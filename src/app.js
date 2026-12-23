@@ -170,21 +170,22 @@
     return 1;
   }
   function markRead(id) { S.read[id] = now(); save(); }
-  const dayEnd = (d) => Math.floor(new Date(`${d}T23:59:59+08:00`).getTime() / 1000);
+  // 更新记录只有北京时间的日期。同一天读过就清除这个版本的提醒。
+  const updateDayStart = (d) => Math.floor(new Date(`${d}T00:00:00+08:00`).getTime() / 1000);
   const fmtDate = (d) => { const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(d || ''); return m ? `${+m[1]} 月 ${+m[2]} 日` : d; };
   function changedSinceRead() {
     if (!UPDATES) return [];
     const out = [];
     for (const [id, ts] of Object.entries(S.read)) {
       const u = UPDATES.items[id];
-      if (u && u.changed && dayEnd(u.changed) > ts) out.push({ id, ...u });
+      if (u && u.changed && updateDayStart(u.changed) > ts) out.push({ id, ...u });
     }
     return out.sort((a, b) => b.changed.localeCompare(a.changed));
   }
   function updBadge(id) {
     const u = UPDATES && UPDATES.items[id];
     if (!u) return '';
-    if (u.changed && S.read[id] && dayEnd(u.changed) > S.read[id]) return '<span class="badge">改过</span>';
+    if (u.changed && S.read[id] && updateDayStart(u.changed) > S.read[id]) return '<span class="badge">改过</span>';
     if (u.added && Date.now() - new Date(`${u.added}T00:00:00+08:00`).getTime() < 30 * 864e5) return '<span class="badge new">新</span>';
     return '';
   }

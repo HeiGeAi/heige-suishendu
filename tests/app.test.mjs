@@ -379,3 +379,25 @@ test('deploy.sh passes bash -n and rejects root or relative DEPLOY_PATH', () => 
     assert.match(res.stderr, /DEPLOY_PATH 必须是非根目录的绝对路径/);
   }
 });
+
+test('reading on the update day clears both the change list and the badge at China midnight', () => {
+  const midnight = Date.parse('2026-11-21T00:00:00+08:00') / 1000;
+  const box = {
+    UPDATES: { items: { '1-1': { changed: '2026-11-21' } } },
+    S: { read: { '1-1': midnight - 1 } },
+    save() {}, now: () => midnight,
+  };
+  const start = APP_SRC.indexOf('function markRead');
+  const end = APP_SRC.indexOf('  // ----------', start);
+  assert.ok(start >= 0 && end > start);
+  vm.runInNewContext(APP_SRC.slice(start, end), box);
+  assert.equal(box.changedSinceRead().length, 1);
+  assert.match(box.updBadge('1-1'), /改过/);
+  box.markRead('1-1');
+  assert.equal(box.changedSinceRead().length, 0);
+  assert.equal(box.updBadge('1-1'), '');
+  box.S.read['1-1'] += 3600 * 12;
+  assert.equal(box.changedSinceRead().length, 0);
+  box.UPDATES.items['1-1'].changed = '2026-11-22';
+  assert.equal(box.changedSinceRead().length, 1);
+});
